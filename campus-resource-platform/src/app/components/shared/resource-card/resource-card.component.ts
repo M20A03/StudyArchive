@@ -123,12 +123,14 @@ import { BookmarkService } from '../../../core/bookmark.service';
       position: relative;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(16px);
-      transition: all var(--transition-smooth);
+      backdrop-filter: none;
+      transition: border-color 220ms, box-shadow 220ms, transform 220ms;
 
+      &:focus-within { outline: 2px solid currentColor; outline-offset: 3px; }
+      @media (prefers-reduced-motion: reduce) { transition: none; transform: none !important; }
       &:hover {
         border-color: rgba(99, 102, 241, 0.4);
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), 0 0 20px rgba(99, 102, 241, 0.15);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
       }
     }
 
