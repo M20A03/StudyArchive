@@ -85,12 +85,12 @@ export class SearchComponent implements OnInit {
     // Hydrate search filter state from URL Query Parameters
     this.route.queryParamMap.subscribe((params) => {
       this.searchQuery = params.get('q') || '';
-      this.filters.subject = params.get('subject') || 'All Subjects';
-      this.filters.semester = params.get('semester') || 'All Semesters';
-      this.filters.branch = params.get('branch') || 'All Branches';
-      this.selectedCategory = params.get('category') || 'All Categories';
-      this.sortBy = params.get('sort') || 'rating';
-      this.viewMode = (params.get('view') as 'grid' | 'list') || 'grid';
+      this.filters.subject = this.subjects.find(subject => subject === params.get('subject')) || 'All Subjects';
+      this.filters.semester = this.semesters.find(semester => semester === params.get('semester')) || 'All Semesters';
+      this.filters.branch = this.branches.find(branch => branch === params.get('branch')) || 'All Branches';
+      this.selectedCategory = this.categories.find(category => category === params.get('category')) || 'All Categories';
+      this.sortBy = ['rating', 'downloads', 'newest'].find(sort => sort === params.get('sort')) || 'rating';
+      this.viewMode = params.get('view') === 'list' ? 'list' : 'grid';
 
       const resourceId = params.get('resourceId');
       if (resourceId) {
@@ -205,7 +205,7 @@ export class SearchComponent implements OnInit {
 
   copyShareLink() {
     if (!this.activeModalResource || !this.isBrowser) return;
-    const url = window.location.origin + '/dashboard/search?resourceId=' + this.activeModalResource.id;
+    const url = window.location.origin + '/dashboard/search?resourceId=' + encodeURIComponent(this.activeModalResource.id);
     if (navigator.clipboard) {
       navigator.clipboard.writeText(url).then(() => {
         this.toastService.success('Direct resource link copied to clipboard!', 'Link Copied');
@@ -247,9 +247,7 @@ export class SearchComponent implements OnInit {
 
   private openResourceModalById(id: string) {
     const found = this.resources.find((r) => r.id === id);
-    if (found) {
-      this.activeModalResource = found;
-    }
+    this.activeModalResource = found || null;
   }
 
   private matchesSearch(resource: Resource, queryText: string): boolean {
