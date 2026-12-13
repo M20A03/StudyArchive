@@ -397,3 +397,12 @@ button {
   html { scroll-behavior: auto; }
   .animate-fade-in { animation: none; opacity: 1; transform: none; }
 }
+
+/* Quiet, productivity-first motion. */
+@media (prefers-reduced-motion:no-preference) {
+  .grid-cols-adaptive > * { transition:translate .25s cubic-bezier(.2,.75,.25,1); }
+  @media (hover:hover) and (pointer:fine) { .grid-cols-adaptive > *:hover { translate:0 -3px; } }
+  .btn-primary:active,.btn-secondary:active,.btn-outline-primary:active { scale:.98; }
+  @supports (animation-timeline:view()) { .grid-cols-adaptive > * { animation:resource-arrive linear both; animation-timeline:view(); animation-range:entry 0% entry 70%; } }
+  @keyframes resource-arrive { from { opacity:.65; translate:0 9px; } to { opacity:1; translate:0 0; } }
+}
