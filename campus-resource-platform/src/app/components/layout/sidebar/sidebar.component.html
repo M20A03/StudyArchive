@@ -20,7 +20,8 @@
                 type="button" 
                 (click)="toggleSidebar()" 
                 [attr.aria-label]="isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'">
-            <i [attr.data-lucide]="isCollapsed ? 'chevron-right' : 'chevron-left'"></i>
+            <i *ngIf="isCollapsed" data-lucide="chevron-right"></i>
+            <i *ngIf="!isCollapsed" data-lucide="chevron-left"></i>
         </button>
 
         <!-- Mobile Drawer Close Button -->

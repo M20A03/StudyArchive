@@ -25,7 +25,8 @@
                 type="button" 
                 (click)="toggleTheme()" 
                 [attr.aria-label]="(themeService.isDark$ | async) ? 'Switch to light mode' : 'Switch to dark mode'">
-            <i [attr.data-lucide]="(themeService.isDark$ | async) ? 'sun' : 'moon'"></i>
+            <i *ngIf="(themeService.isDark$ | async)" data-lucide="sun"></i>
+            <i *ngIf="!(themeService.isDark$ | async)" data-lucide="moon"></i>
         </button>
 
         <!-- Notifications Dropdown (When Logged In) -->

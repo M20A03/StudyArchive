@@ -5,9 +5,6 @@
   "targets": {
     "straw-hats-7795d": {
       "hosting": {
-        "main-site": [
-          "straw-hats-7795d"
-        ],
         "moodle-site": [
           "study-archive-moodle"
         ]

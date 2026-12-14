@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Active_200_OK-00C853?style=for-the-badge&logo=firebase&logoColor=white)](https://straw-hats-7795d.web.app/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Active_200_OK-00C853?style=for-the-badge&logo=firebase&logoColor=white)](https://study-archive-moodle.web.app/)
 ![Platform](https://img.shields.io/badge/Platform-Firebase_Hosting-0070F3?style=for-the-badge)
 [![Author](https://img.shields.io/badge/Author-Mayank_Raj-orange?style=for-the-badge&logo=github)](https://github.com/M20A03)
 ![Maintenance](https://img.shields.io/badge/Maintained-Yes-success?style=for-the-badge)
@@ -21,7 +21,7 @@ Collaborative academic repository for university students to discover, upload, c
 Experience the live, active production deployment in your browser:
 
 > **Verified Active Production Link:**  
-> **[https://straw-hats-7795d.web.app/](https://straw-hats-7795d.web.app/)**
+> **[https://study-archive-moodle.web.app/](https://study-archive-moodle.web.app/)**
 
 *Status:* `200 OK: Production Active & Connected`
 
@@ -52,7 +52,7 @@ Experience the live, active production deployment in your browser:
 | :--- | :--- |
 | **Framework / Runtime** | `Angular / TypeScript / Firebase` |
 | **Styling & Design** | `SCSS / Custom Theme Design System` |
-| **Deployment & Hosting** | `Firebase Hosting (straw-hats-7795d.web.app)` |
+| **Deployment & Hosting** | `Firebase Hosting (study-archive-moodle.web.app)` |
 | **Repository** | [https://github.com/M20A03/StudyArchive](https://github.com/M20A03/StudyArchive) |
 | **Author** | [Mayank Raj (@M20A03)](https://github.com/M20A03) |
 
